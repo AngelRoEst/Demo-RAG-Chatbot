@@ -9,6 +9,7 @@ Handles all components within the sidebar such as:
 - Utility actions like reset, clear chat, and undo
 """
 
+'''
 import streamlit as st
 
 from utils.config import MODEL_OPTIONS
@@ -24,7 +25,7 @@ def render_model_selector():
   - model (str): Selected model from the provider
   """
   model_provider = st.selectbox(
-    "🔌 Model Provider",
+    "🔌 Selecciona Gemini Por Favor",
     options=list(MODEL_OPTIONS.keys()),
     index=None,
     placeholder="Select a model provider",
@@ -33,7 +34,7 @@ def render_model_selector():
 
   models = MODEL_OPTIONS.get(model_provider, {}).get("models", [])
   model = st.selectbox(
-    "🧠 Select a model",
+    "🧠 Selecciona un modelo",
     options=models,
     index=None,
     placeholder="Select a model",
@@ -52,7 +53,7 @@ def render_upload_files_button():
   - submitted (bool): True if the user clicked the submit button
   """
   uploaded_files = st.file_uploader(
-    "📚 Upload PDFs",
+    "📚 Enviar PDFs",
     type=["pdf"],
     accept_multiple_files=True,
     disabled=(not st.session_state.get("model")),
@@ -63,7 +64,7 @@ def render_upload_files_button():
     st.session_state.update(unsubmitted_files=True)
 
   submitted = st.button(
-    "➡️ Submit",
+    "➡️ Enviar",
     disabled=(not st.session_state.get("model"))
   )
 
@@ -123,7 +124,7 @@ def sidebar_utilities():
   """
   Displays reset, clear, and undo options in an expander for user convenience.
   """
-  with st.expander("🛠️ Utilities", expanded=False):
+  with st.expander("🛠️ Utilidades", expanded=False):
     col1, col2, col3 = st.columns(3)
 
     if col1.button("🔄 Reset"):
@@ -131,14 +132,16 @@ def sidebar_utilities():
       st.session_state["model_provider"] = None
       st.rerun()
 
-    if col2.button("🧹 Clear Chat"):
+    if col2.button("🧹 Limpiar Chat"):
       st.session_state.chat_history = []
       st.session_state.update(pdf_files=None, vector_store=None)
       st.session_state.uploader_key += 1
       st.toast("Chat and PDF cleared.", icon="🧼")
       st.rerun()
 
-    if col3.button("↩️ Undo") and st.session_state.get("chat_history"):
+    if col3.button("↩️ Deshacer") and st.session_state.get("chat_history"):
       st.session_state.chat_history.pop()
       st.toast("Last message removed.", icon="↩️")
       st.rerun()
+
+'''

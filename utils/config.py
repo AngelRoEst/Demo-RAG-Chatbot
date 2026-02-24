@@ -14,7 +14,7 @@ GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 MODEL_OPTIONS = {
   "Groq": {
     "playground": "https://console.groq.com/",
-    "models": ["llama-3.1-8b-instant", "llama3-70b-8192"]
+    "models": ["llama-3.1-8b-instant"]
   },
   "Gemini": {
     "playground": "https://ai.google.dev",

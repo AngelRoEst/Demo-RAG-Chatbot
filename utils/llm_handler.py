@@ -1,8 +1,9 @@
-from utils.config import GOOGLE_API_KEY, GROQ_API_KEY
+from utils.config import GROQ_API_KEY
 
-from langchain.prompts import ChatPromptTemplate
-from langchain.chains import create_retrieval_chain
-from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_classic.chains import create_retrieval_chain
+
+from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
@@ -38,14 +39,8 @@ def get_llm_chain(model_provider, model, vectorstore):
     # raise ValueError("Model must be selected before initializing the LLM chain.")
 
   # Initialize LLM instance based on provider
-  if model_provider == "groq":
-    print(model, GROQ_API_KEY)
-    llm = ChatGroq(model=model, api_key=GROQ_API_KEY)
-  elif model_provider == "gemini":
-    llm = ChatGoogleGenerativeAI(model=model, api_key=GOOGLE_API_KEY)
-  else:
-    return None
-    # raise ValueError("Unsupported Model Provider")
+
+  llm = ChatGroq(model=model, api_key=GROQ_API_KEY)
 
   # Convert vectorstore into a retriever, pulling top 3 relevant chunks
   retriever = vectorstore.as_retriever(search_kwargs={"k": 3})

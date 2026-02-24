@@ -3,7 +3,7 @@ import os
 from utils.config import GOOGLE_API_KEY, MODEL_OPTIONS
 from utils.pdf_handler import get_pdf_text, get_text_chunks
 
-from langchain.embeddings import HuggingFaceEmbeddings
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
@@ -27,7 +27,7 @@ def get_embeddings(model_provider):
     return HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L12-v2")
   elif model_provider == "gemini":
     return GoogleGenerativeAIEmbeddings(
-      model="models/embedding-001",
+      model="models/text-embedding-004",
       google_api_key=GOOGLE_API_KEY
     )
   else:

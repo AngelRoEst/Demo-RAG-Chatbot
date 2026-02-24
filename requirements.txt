@@ -7,3 +7,7 @@ langchain-google-genai
 pypdf
 python-dotenv
 streamlit
+langchain
+langchain-text-splitters
+langchain-core
+langchain-classic

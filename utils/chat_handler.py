@@ -56,13 +56,13 @@ def handle_user_input(model_provider, model, chain):
   """
   # Disable question input if unsubmitted files or no files uploaded
   disable_question_input = (
-    st.session_state.get("unsubmitted_files", False) or
-    not st.session_state.get(f"uploaded_files_{st.session_state.uploader_key}", []) or
-    not chain
+      st.session_state.get("unsubmitted_files", False) or
+      not st.session_state.get("vector_store") or
+      not chain
   )
 
   question = st.chat_input(
-    "💬 Ask a Question from the PDF Files",
+    "💬 Haz un pregunta por favor. Ej, ¿Cuál es la misión de MCi Technology?",
     disabled=disable_question_input
   )
 
@@ -72,7 +72,7 @@ def handle_user_input(model_provider, model, chain):
   with st.chat_message("user"):
     st.markdown(question)
   with st.chat_message("ai"):
-    with st.spinner("Thinking..."):
+    with st.spinner("Pensando..."):
       try:
         output = chain.invoke({"input": question})["answer"]
         st.markdown(output)
@@ -88,7 +88,7 @@ def render_uploaded_files_expander():
   """
   uploaded_files = st.session_state.get(f"uploaded_files_{st.session_state.uploader_key}", [])
   if uploaded_files and not st.session_state.get("unsubmitted_files"):
-    with st.expander("📎 Uploaded Files:"):
+    with st.expander("📎 Archivos PDF Cargados:"):
       for f in uploaded_files:
         st.markdown(f"- {f.name}")
 
@@ -102,9 +102,9 @@ def render_download_chat_history():
     columns=["Question", "Answer", "Model", "Model Name", "PDF File", "Timestamp"]
   )
 
-  with st.expander("📎 Download Chat History:"):
+  with st.expander("📎 Descargar historial de chat:"):
     st.sidebar.download_button(
-      "📥 Download Chat History",
+      "📥 Descargar historial de chat",
       data=df.to_csv(index=False),
       file_name="chat_history.csv",
       mime="text/csv"
