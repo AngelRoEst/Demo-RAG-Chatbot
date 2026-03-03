@@ -1,0 +1,156 @@
+/* =========================
+   GLOBAL BACKGROUND
+========================= */
+
+html, body, [data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #0b2a3a 0%, #123d52 50%, #0f3b56 100%);
+    color: white;
+}
+
+/* Header */
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+
+
+
+/* =========================
+   CHAT SECTION
+========================= */
+
+/* Contenedor principal */
+.block-container {
+    padding-top: 2rem;
+    background: transparent;
+}
+
+
+/* =========================
+   CHAT BUBBLES
+========================= */
+
+[data-testid="stChatMessage"] {
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+/* Usuario */
+[data-testid="stChatMessage"][data-testid*="user"] {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* Bot */
+[data-testid="stChatMessage"][data-testid*="assistant"] {
+    background: linear-gradient(135deg, #0d3c55, #1c5a7c);
+    color: #ffffff !important;
+}
+
+/* Forzar texto visible */
+[data-testid="stChatMessage"] p {
+    color: #ffffff !important;
+}
+
+/* =========================
+   EXPANDER (DESCARGA)
+========================= */
+
+.streamlit-expanderHeader {
+    color: white !important;
+    font-weight: 600;
+}
+
+/* Hover del expander */
+.streamlit-expanderHeader:hover {
+    color: #00d4ff !important;
+}
+
+/* Panel del expander */
+.streamlit-expanderContent {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button[kind="secondary"] {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+button[kind="secondary"]:hover {
+    background: #00d4ff;
+    color: #0b2a3a;
+}
+
+/* =========================
+   FIXED TEXT INPUT REAL
+========================= */
+
+/* Contenedor completo del text_input */
+[data-testid="stTextInput"] {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: linear-gradient(135deg, #0b2a3a 0%, #123d52 100%);
+    padding: 20px 0;
+
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(0,212,255,0.2);
+}
+
+[data-testid="stTextInput"] > div {
+    width: 100%;
+    max-width: 900px;   
+    margin: 0 auto;
+}
+
+/* El input interno */
+[data-testid="stTextInput"] input {
+    width: 100% !important;
+    font-size: 16px;
+
+    background: rgba(255,255,255,0.08) !important;
+
+    border-radius: 14px !important;
+    border: 1px solid rgba(0,212,255,0.35) !important;
+
+    padding: 14px 16px !important;
+}
+
+/* =========================
+   FIX BULLET / NUMBER COLOR
+========================= */
+
+[data-testid="stChatMessage"] ul,
+[data-testid="stChatMessage"] ol,
+[data-testid="stChatMessage"] li {
+    color: #ffffff !important;
+}
+
+/* Bullet points y números en rojo MCi */
+[data-testid="stChatMessage"] li::marker {
+    color: #ff1a1a !important;
+    font-weight: 700;
+}
+
+/* Espacio inferior para que el chat no quede tapado */
+.block-container {
+    padding-bottom: 180px;
+}
+
+/* =========================
+   SCROLL
+========================= */
+
+html {
+    scroll-behavior: smooth;
+}

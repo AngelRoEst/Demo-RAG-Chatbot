@@ -18,6 +18,7 @@ import streamlit as st
 from datetime import datetime
 
 
+
 def setup_session_state():
   """
   Initialize necessary Streamlit session state variables if they are not already defined.
@@ -44,42 +45,57 @@ def render_chat_history():
     with st.chat_message("ai"):
       st.markdown(a)
 
+      
+
 def handle_user_input(model_provider, model, chain):
-  """
-  Handles user input from the chat input box. 
-  Invokes the LLM chain using the provided question and displays the result.
 
-  Parameters:
-  - model_provider (str): The selected LLM provider
-  - model (str): The specific model used for answering
-  - chain (RetrievalChain): The LangChain retrieval chain for querying vectorstore
-  """
-  # Disable question input if unsubmitted files or no files uploaded
-  disable_question_input = (
-      st.session_state.get("unsubmitted_files", False) or
-      not st.session_state.get("vector_store") or
-      not chain
-  )
+    disable_question_input = (
+        st.session_state.get("unsubmitted_files", False)
+        or not st.session_state.get("vector_store")
+        or not chain
+    )
 
-  question = st.chat_input(
-    "💬 Haz un pregunta por favor. Ej, ¿Cuál es la misión de MCi Technology?",
-    disabled=disable_question_input
-  )
+    def submit_question():
+        question = st.session_state.custom_chat_input
 
-  if not question:
-    return
+        if not question:
+            return
 
-  with st.chat_message("user"):
-    st.markdown(question)
-  with st.chat_message("ai"):
-    with st.spinner("Pensando..."):
-      try:
-        output = chain.invoke({"input": question})["answer"]
-        st.markdown(output)
-        pdf_names = [f.name for f in st.session_state.get("pdf_files")]
-        st.session_state.chat_history.append((question, output, model_provider, model, pdf_names, datetime.now()))
-      except Exception as e:
-        st.error(f"Error: {str(e)}")
+        try:
+            with st.spinner("Pensando..."):
+                output = chain.invoke({"input": question})["answer"]
+
+            pdf_names = [
+                f.name for f in st.session_state.get("pdf_files", [])
+            ]
+
+            # Save on history: question, answer, provider, model, pdf names, timestamp
+            st.session_state.chat_history.append(
+                (
+                    question,
+                    output,
+                    model_provider,
+                    model,
+                    pdf_names,
+                    datetime.now(),
+                )
+            )
+
+        except Exception as e:
+            st.error(f"Error: {str(e)}")
+
+        # Limpiar input
+        st.session_state["custom_chat_input"] = ""
+
+    st.text_input(
+        "",
+        key="custom_chat_input",
+        placeholder="💬 Pregunta sobre MCi Technology (ej. ¿Cuál es la misión de MCi Technology?)",
+        disabled=disable_question_input,
+        on_change=submit_question,
+        label_visibility="collapsed",
+    )
+
 
 def render_uploaded_files_expander():
   """
@@ -103,9 +119,9 @@ def render_download_chat_history():
   )
 
   with st.expander("📎 Descargar historial de chat:"):
-    st.sidebar.download_button(
-      "📥 Descargar historial de chat",
-      data=df.to_csv(index=False),
-      file_name="chat_history.csv",
-      mime="text/csv"
+    st.download_button(
+        "📥 Descargar historial de chat",
+        data=df.to_csv(index=False),
+        file_name="chat_history.csv",
+        mime="text/csv"
     )
