@@ -1,169 +1,184 @@
-# 👽 RAG PDFBot - Modular Edition
+# 🤖 Asistente Inteligente Empresarial basado en RAG
 
-This project is a **production-style, modular rebuild** of [rag-bot-basic](https://github.com/Zlash65/rag-bot-basic) — a Retrieval-Augmented Generation (RAG) chatbot that lets you upload and chat with multiple PDFs.
+## 📌 Descripción General
 
-> **What’s different in this version?**
-> We’ve restructured everything to reflect how you'd build a scalable real-world RAG app. The UI and logic remain familiar, but the under-the-hood design is completely revamped.
+Este proyecto presenta una propuesta de **Asistente Inteligente basado en Retrieval-Augmented Generation (RAG)** diseñado para transformar la forma en que las organizaciones acceden, gestionan e interactúan con su conocimiento interno.
 
----
+El sistema combina **Modelos de Lenguaje de Gran Escala (LLMs)** con **búsqueda semántica vectorial**, permitiendo generar respuestas precisas y fundamentadas en la documentación propia de la empresa.
 
-## 🔄 What Changed from `rag-bot-basic`
-
-| Area | Old Project | This Project |
-|------|-------------|--------------|
-| **Modularity** | All logic in a single file | ✅ Split into logical modules: `chat`, `sidebar`, `vectorstore`, `llm`, `pdf_handler`, etc. |
-| **PDF Parsing** | `PyPDF2` | ✅ Switched to `pypdf` (more modern & maintained) |
-| **Chain Logic** | `load_qa_chain` | ✅ Now uses `RetrievalChain` with `stuff_documents_chain` |
-| **Vector Store** | FAISS | ✅ Now uses ChromaDB (with inspection support) |
-| **Component Rendering** | Conditional rendering | ✅ All components rendered but disabled until their dependencies are met |
-| **Prompt Design** | Static QA prompt | ✅ Custom LangChain prompt template with system/human roles |
-| **UI Features** | Same core UI | ✅ Added live vectorstore inspector for developers (`developer_mode.py`) |
-| **Error Handling** | Minimal | ✅ Improved error handling and edge case feedback |
+En lugar de buscar manualmente entre múltiples archivos, los colaboradores pueden formular preguntas en lenguaje natural y recibir respuestas estructuradas, contextualizadas y alineadas con la información institucional.
 
 ---
 
-## 🧪 How It Looks
+# 🚀 Concepto Clave: Retrieval-Augmented Generation (RAG)
 
-### Demo
+A diferencia de los chatbots tradicionales, que responden únicamente con base en su entrenamiento general, este asistente:
 
-![demo-gif](/assets/rag-bot-chroma.gif)
+1. Recupera fragmentos relevantes de la documentación interna.
+2. Incorpora ese contexto al prompt del modelo.
+3. Genera una respuesta fundamentada en información real de la organización.
 
-### UI
+Este enfoque mejora significativamente:
 
-![ui-screenshot](/assets/screenshot-5.png)
-
----
-
-## 🏗️ Architecture
-
-![architecture](/assets/rag-bot-chroma-architecture.png)
-
----
-
-## 🚀 Features
-
-- 🔌 **Choose Groq or Gemini LLMs**
-- 📚 **Upload multiple PDFs**
-- 💬 **Chat interface powered by LangChain retrieval chains**
-- 🧠 **Contextual embeddings with HuggingFace or Google models**
-- 🧹 **Utilities panel: Reset, Clear, Undo**
-- 📥 **Downloadable chat history**
-- 🧪 **ChromaDB Developer Mode for inspecting embeddings**
+* ✔ Precisión
+* ✔ Confiabilidad
+* ✔ Trazabilidad del conocimiento
+* ✔ Reducción de alucinaciones del modelo
 
 ---
 
-<details>
-  <summary>🛠️ Tech Stack</summary>
+# 🏢 Aplicaciones Organizacionales
 
-- **UI**: Streamlit
-- **LLMs**: Groq & Gemini via LangChain
-- **Vector DB**: ChromaDB (was FAISS in old version)
-- **Embeddings**: HuggingFace & Google GenAI
-- **PDF Parsing**: PyPDF
-- **Orchestration**: LangChain Retrieval Chain
+La arquitectura está diseñada para adaptarse a distintas áreas dentro de una empresa.
 
-</details>
+## 👥 Recursos Humanos
+
+Puede emplearse para facilitar el acceso a:
+
+* Políticas internas
+* Manuales del empleado
+* Reglamentos y normativas
+* Material de onboarding
+* Programas de capacitación
+
+Permite acelerar la integración de nuevos colaboradores y reducir la carga operativa del área.
 
 ---
 
-## 📦 Installation
+## 🛠 Áreas Técnicas
 
-```bash
-git clone https://github.com/Zlash65/rag-bot-chroma.git
-cd rag-bot-chroma
+En departamentos técnicos, el asistente puede funcionar como un **navegador inteligente de documentación compleja**, incluyendo:
 
-python3 -m venv venv
-source venv/bin/activate
+* Manuales técnicos
+* Documentación de ingeniería
+* Guías internas de desarrollo
+* Referencias de APIs
+* Procedimientos operativos
 
-pip3 install -r requirements.txt
+Esto reduce tiempos de búsqueda y mejora la productividad.
+
+---
+
+## 📚 Gestión del Conocimiento Organizacional
+
+El sistema actúa como una **interfaz centralizada del conocimiento institucional**, ayudando a:
+
+* Reducir silos de información
+* Optimizar el acceso a documentación
+* Acelerar la toma de decisiones
+* Facilitar la transferencia de conocimiento
+
+---
+
+# 🧠 Arquitectura del Sistema
+
+El asistente se basa en un pipeline moderno de RAG:
+
+```
+Pregunta del Usuario
+        ↓
+Búsqueda Vectorial
+        ↓
+Fragmentos Relevantes
+        ↓
+Inyección en el Prompt
+        ↓
+Modelo de Lenguaje (LLM)
+        ↓
+Respuesta Contextualizada
 ```
 
 ---
 
-## 🔐 API Keys Required
+# ⚙️ Stack Tecnológico
 
-- **Groq API key** from [console.groq.com](https://console.groq.com/)
-- **Google Gemini API key** from [ai.google.dev](https://ai.google.dev/)
+El proyecto utiliza tecnologías modernas en el ecosistema de IA:
 
-Create a `.env` file:
-
-```env
-GROQ_API_KEY=your-groq-key
-GOOGLE_API_KEY=your-google-key
-```
-
----
-
-## ▶️ How to Use
-
-```bash
-streamlit run app.py
-```
-
-1. Choose your **model provider** (Groq or Gemini)
-2. Pick a **model**
-3. Upload **PDFs**
-4. Click **Submit**
-5. Ask anything!
+* **Python**
+* **Streamlit** – Interfaz interactiva
+* **LangChain** – Orquestación del pipeline RAG
+* **Groq / Gemini** – Modelos de lenguaje
+* **ChromaDB** – Base de datos vectorial
+* **Modelos de Embeddings** – Indexación semántica
 
 ---
 
-<details>
-  <summary>📁 Project Structure</summary>
+# 💬 Características Principales
+
+* Respuestas fundamentadas en documentos
+* Búsqueda semántica avanzada
+* Generación contextualizada
+* Interfaz tipo chat
+* Arquitectura modular
+* Adaptable a múltiples áreas organizacionales
+* Diseño limpio y responsivo
+
+---
+
+# 📂 Estructura del Proyecto
 
 ```
-.
-├── app.py                        # Main app logic
+project/
+│
+├── main.py
 ├── utils/
-│   ├── chat_handler.py          # Handles chat, input, history, downloads
-│   ├── sidebar_handler.py       # Handles sidebar config, upload, utilities
-│   ├── llm_handler.py           # LLM and chain setup
-│   ├── vectorstore_handler.py   # Embedding + Chroma vectorstore logic
-│   ├── pdf_handler.py           # PDF parsing and chunking
-│   ├── config.py                # API keys and model metadata
-│   └── developer_mode.py        # Inspector for vectorstore queries
-├── data/                        # Local vectorstore (Chroma) (not committed)
-├── assets/                      # GIFs and images for README
-├── .env                         # API keys (not committed)
-└── requirements.txt
+├── styles/
+├── assets/
+├── data/
+│
+├── requirements.txt
+└── README.md
 ```
-</details>
 
 ---
 
-## 🧼 Tools Panel
+# ▶️ Ejecución del Proyecto
 
-| Button | Function |
-|----------|--------|
-| 🔄 Reset | Clears session state and reruns app |
-| 🧹 Clear Chat | Clears chat + PDF submission |
-| ↩️ Undo | Removes last question/response |
+Instalar dependencias:
 
----
+```bash
+pip install -r requirements.txt
+```
 
-## 📦 Download Chat History
+Ejecutar la aplicación:
 
-Chat history is saved in the session state and can be exported as a CSV with the following columns:
-
-| Question | Answer | Model Provider | Model Name | PDF File | Timestamp |
-|----------|--------|----------------|------------|---------------------|-----------|
-| What is this PDF about? | This PDF explains... | Groq | llama3-70b-8192 | file1.pdf, file2.pdf | 2025-07-03 21:00:00 |
+```bash
+streamlit run main.py
+```
 
 ---
 
-## 🙏 Acknowledgements
+# 🔐 Variables de Entorno
 
-- [LangChain](https://www.langchain.com/)
-- [Streamlit](https://streamlit.io/)
-- [Groq](https://console.groq.com/)
-- [Google Gemini](https://ai.google.dev/)
-- [Chroma](https://docs.trychroma.com/)
+Crear un archivo `.env` con la clave correspondiente:
+
+```
+GROQ_API_KEY=tu_api_key_aqui
+```
 
 ---
 
-## 🧠 Looking for the simpler version?
+# 📈 Proyección y Escalabilidad
 
-Check out the original repo here:  
-👉 [rag-bot-basic](https://github.com/Zlash65/rag-bot-basic)
+La arquitectura permite futuras extensiones como:
 
-Great for understanding the fundamentals before jumping into modularization.
+* Bases de conocimiento multi-departamento
+* Asistentes especializados por área
+* Memoria conversacional
+* Citas automáticas de fuentes
+* Implementación segura en entornos empresariales
+* Integración con sistemas internos
+
+---
+
+# 💡 Propuesta de Valor
+
+Este proyecto demuestra cómo la **Inteligencia Artificial aplicada mediante RAG puede convertirse en un asistente organizacional escalable**, permitiendo que cualquier área interactúe con el conocimiento institucional a través de lenguaje natural.
+
+Su implementación puede adaptarse a:
+
+* Gestión del conocimiento corporativo
+* Soporte interno automatizado
+* Documentación técnica
+* Sistemas de capacitación
+* Transformación digital empresarial
